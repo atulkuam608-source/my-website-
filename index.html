@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeNote Institute — Master the Art of Code</title>
+<style>
+  :root {
+    --text-primary: #111111;
+    --text-secondary: #555555;
+    --text-tertiary: #888888;
+    --text-quaternary: #bbbbbb;
+    --surface: #ffffff;
+    --surface-muted: #f5f5f5;
+    --surface-raised: #fafafa;
+    --border: #e0e0e0;
+    --danger: #dc2626;
+    --positive: #16a34a;
+    --warning: #d97706;
+    --accent: #2563eb;
+    --chart-1: #2563eb;
+    --chart-2: #dc2626;
+    --chart-3: #16a34a;
+    --chart-4: #7c3aed;
+    --chart-5: #6b7280;
+    --cn-orange: #ff6b35;
+    --cn-pink: #e91e8c;
+    --cn-purple: #7c3aed;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "SF Mono", "Fira Code", "JetBrains Mono", Consolas, monospace;
+    --t-fast: 150ms;
+    --t-normal: 250ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text-primary: #f0f0f0;
+      --text-secondary: #aaaaaa;
+      --text-tertiary: #777777;
+      --text-quaternary: #555555;
+      --surface: #0a0a0a;
+      --surface-muted: #1a1a1a;
+      --surface-raised: #141414;
+      --border: #2a2a2a;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--surface);
+    color: var(--text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAVIGATION */
+  .cn-nav {
+    display: flex;
+    gap: 4px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cn-nav-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--t-fast) var(--ease-out);
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .cn-nav-btn:hover { background: var(--surface-muted); color: var(--text-primary); }
+  .cn-nav-btn.active { background: var(--text-primary); color: var(--surface); }
+
+  /* SECTIONS */
+  .cn-section { display: none; animation: fadeIn 0.35s var(--ease-out); }
+  .cn-section.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HERO */
+  .cn-hero {
+    text-align: center;
+    padding: 56px 20px 48px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .cn-logo-wrap { display: flex; justify-content: center; margin-bottom: 24px; }
+  .cn-logo-svg { width: 110px; height: 110px; }
+  .cn-hero h1 { font-size: 40px; font-weight: 600; margin: 0 0 10px; letter-spacing: -0.5px; }
+  .cn-hero .tagline { font-size: 18px; color: var(--text-secondary); margin-bottom: 28px; }
+  .cn-hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 36px;
+  }
+  .cn-stat { text-align: center; }
+  .cn-stat-num { font-size: 32px; font-weight: 600; color: var(--text-primary); }
+  .cn-stat-label { font-size: 13px; color: var(--text-tertiary); margin-top: 4px; }
+
+  /* BUTTONS */
+  .cn-btn-primary {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 10px;
+    background: var(--text-primary);
+    color: var(--surface);
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: opacity var(--t-fast);
+    font-family: inherit;
+  }
+  .cn-btn-primary:hover { opacity: 0.85; }
+  .cn-btn-secondary {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 500;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    margin-left: 8px;
+    transition: all var(--t-fast);
+    font-family: inherit;
+  }
+  .cn-btn-secondary:hover { border-color: var(--text-primary); }
+
+  /* SECTION HEADERS */
+  .cn-section-header { padding: 32px 16px 8px; max-width: 1200px; margin: 0 auto; }
+  .cn-section-title { font-size: 26px; font-weight: 600; margin: 0 0 6px; }
+  .cn-section-sub { font-size: 15px; color: var(--text-secondary); margin: 0 0 20px; }
+
+  /* COURSES GRID */
+  .cn-courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 0 16px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .cn-course-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: all var(--t-fast) var(--ease-out);
+    cursor: pointer;
+    background: var(--surface);
+  }
+  .cn-course-card:hover {
+    border-color: var(--text-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .cn-course-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+  }
+  .cn-course-title { font-size: 18px; font-weight: 600; margin: 0 0 8px; }
+  .cn-course-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin: 0 0 16px; }
+  .cn-course-meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-tertiary); }
+  .cn-course-price { font-size: 18px; font-weight: 600; color: var(--text-primary); }
+
+  /* INSTRUCTORS */
+  .cn-instructors {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 0 16px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .cn-instructor {
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 20px;
+    transition: all var(--t-fast);
+    background: var(--surface);
+  }
+  .cn-instructor:hover { border-color: var(--text-primary); }
+  .cn-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .cn-instructor-name { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+  .cn-instructor-role { font-size: 14px; color: var(--text-secondary); margin: 0 0 10px; }
+  .cn-instructor-exp { font-size: 12px; color: var(--text-tertiary); }
+
+  /* TESTIMONIALS */
+  .cn-testimonials {
+    padding: 0 16px 32px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .cn-testi-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    background: var(--surface);
+  }
+  .cn-testi-text { font-size: 15px; line-height: 1.7; margin: 0 0 14px; color: var(--text-primary); font-style: italic; }
+  .cn-testi-author { font-size: 15px; font-weight: 600; }
+  .cn-testi-role { font-size: 13px; color: var(--text-tertiary); }
+
+  /* FEATURES */
+  .cn-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+    padding: 0 16px 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .cn-feature {
+    text-align: center;
+    padding: 24px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .cn-feature-icon { width: 40px; height: 40px; margin: 0 auto 12px; color: var(--text-primary); }
+  .cn-feature-title { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+  .cn-feature-desc { font-size: 13px; color: var(--text-tertiary); }
+
+  /* ABOUT */
+  .cn-about {
+    padding: 0 16px 32px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .cn-about p { font-size: 16px; line-height: 1.8; color: var(--text-secondary); margin: 0 0 14px; }
+  .cn-partners {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .cn-partner-chip {
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    background: var(--surface);
+    font-weight: 500;
+  }
+
+  /* SCHEDULE TABLE */
+  .cn-schedule-wrap {
+    padding: 0 16px 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+    overflow-x: auto;
+  }
+  .cn-schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 600px;
+  }
+  .cn-schedule-table th, .cn-schedule-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .cn-schedule-table th {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    background: var(--surface-muted);
+  }
+  .cn-schedule-table tr:hover td { background: var(--surface-muted); }
+  .cn-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .cn-badge.open { background: rgba(22,163,74,0.12); color: var(--positive); }
+  .cn-badge.full { background: rgba(220,38,38,0.12); color: var(--danger); }
+  .cn-badge.waitlist { background: rgba(217,119,6,0.12); color: var(--warning); }
+
+  /* CONTACT FORM */
+  .cn-form-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+  }
+  .cn-form-group { margin-bottom: 18px; }
+  .cn-form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+  }
+  .cn-form-input, .cn-form-select, .cn-form-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-size: 15px;
+    outline: none;
+    transition: border-color var(--t-fast);
+    font-family: inherit;
+  }
+  .cn-form-input:focus, .cn-form-select:focus, .cn-form-textarea:focus { border-color: var(--text-primary); }
+  .cn-form-textarea { min-height: 110px; resize: vertical; }
+  .cn-alert {
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    display: none;
+    font-weight: 500;
+  }
+  .cn-alert.success {
+    display: block;
+    background: rgba(22,163,74,0.1);
+    color: var(--positive);
+    border: 1px solid rgba(22,163,74,0.25);
+  }
+  .cn-contact-info {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--text-tertiary);
+    line-height: 1.8;
+  }
+
+  /* FOOTER */
+  .cn-footer {
+    text-align: center;
+    padding: 28px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .cn-hero h1 { font-size: 28px; }
+    .cn-hero-stats { gap: 20px; }
+    .cn-stat-num { font-size: 24px; }
+    .cn-nav { padding: 8px 10px; }
+    .cn-nav-btn { padding: 8px 12px; font-size: 13px; }
+    .cn-btn-secondary { margin-left: 0; margin-top: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="cn-nav">
+  <button class="cn-nav-btn active" onclick="showSection('home', this)">Home</button>
+  <button class="cn-nav-btn" onclick="showSection('courses', this)">Courses</button>
+  <button class="cn-nav-btn" onclick="showSection('schedule', this)">Schedule</button>
+  <button class="cn-nav-btn" onclick="showSection('instructors', this)">Instructors</button>
+  <button class="cn-nav-btn" onclick="showSection('about', this)">About</button>
+  <button class="cn-nav-btn" onclick="showSection('contact', this)">Contact</button>
+</nav>
+
+<!-- ==================== HOME ==================== -->
+<section id="home" class="cn-section active">
+  <div class="cn-hero">
+    <div class="cn-logo-wrap">
+      <!-- CodeNote Logo SVG -->
+      <svg class="cn-logo-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cnGrad" x1="0" y1="0" x2="200" y2="200">
+            <stop offset="0%" stop-color="#ff6b35"/>
+            <stop offset="50%" stop-color="#e91e8c"/>
+            <stop offset="100%" stop-color="#7c3aed"/>
+          </linearGradient>
+        </defs>
+        <!-- Document outline -->
+        <path d="M45 35 C45 28 52 22 60 22 L125 22 C133 22 138 28 138 35 L138 52 L120 40 L60 40 C55 40 55 44 55 48 L55 145 C55 153 60 158 68 158 L105 158 L125 182 L145 158 L160 158 C168 158 173 153 173 145 L173 65 C173 60 168 55 160 55 L150 55"
+              stroke="url(#cnGrad)" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <!-- Code brackets -->
+        <path d="M88 78 L75 95 L88 112" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M112 78 L125 95 L112 112" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="105" y1="72" x2="95" y2="118" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+        <!-- Lines -->
+        <line x1="72" y1="130" x2="128" y2="130" stroke="url(#cnGrad)" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+        <line x1="82" y1="144" x2="118" y2="144" stroke="url(#cnGrad)" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+    </div>
+    <h1>CodeNote Institute</h1>
+    <p class="tagline">Master the art of code. Build your future in tech.</p>
+    <button class="cn-btn-primary" onclick="showSection('courses', document.querySelectorAll('.cn-nav-btn')[1])">Explore courses</button>
+    <button class="cn-btn-secondary" onclick="showSection('contact', document.querySelectorAll('.cn-nav-btn')[5])">Enquire now</button>
+    <div class="cn-hero-stats">
+      <div class="cn-stat"><div class="cn-stat-num">50+</div><div class="cn-stat-label">Courses</div></div>
+      <div class="cn-stat"><div class="cn-stat-num">12K+</div><div class="cn-stat-label">Students</div></div>
+      <div class="cn-stat"><div class="cn-stat-num">98%</div><div class="cn-stat-label">Placement rate</div></div>
+      <div class="cn-stat"><div class="cn-stat-num">8+</div><div class="cn-stat-label">Years experience</div></div>
+    </div>
+  </div>
+
+  <div class="cn-section-header">
+    <h2 class="cn-section-title">Why choose CodeNote?</h2>
+    <p class="cn-section-sub">Industry-aligned training with hands-on projects</p>
+  </div>
+  <div class="cn-features">
+    <div class="cn-feature">
+      <svg class="cn-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <div class="cn-feature-title">Project-based</div>
+      <div class="cn-feature-desc">Real-world portfolio</div>
+    </div>
+    <div class="cn-feature">
+      <svg class="cn-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <div class="cn-feature-title">Expert mentors</div>
+      <div class="cn-feature-desc">Industry veterans</div>
+    </div>
+    <div class="cn-feature">
+      <svg class="cn-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <div class="cn-feature-title">Live classes</div>
+      <div class="cn-feature-desc">Interactive sessions</div>
+    </div>
+    <div class="cn-feature">
+      <svg class="cn-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <div class="cn-feature-title">Certification</div>
+      <div class="cn-feature-desc">Globally recognized</div>
+    </div>
+    <div class="cn-feature">
+      <svg class="cn-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <div class="cn-feature-title">Flexible timing</div>
+      <div class="cn-feature-desc">Weekend & weekday</div>
+    </div>
+    <div class="cn-feature">
+      <svg class="cn-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div class="cn-feature-title">Job support</div>
+      <div class="cn-feature-desc">Placement assistance</div>
+    </div>
+  </div>
+
+  <div class="cn-section-header">
+    <h2 class="cn-section-title">Student testimonials</h2>
+    <p class="cn-section-sub">Hear from our alumni</p>
+  </div>
+  <div class="cn-testimonials">
+    <div class="cn-testi-card">
+      <p class="cn-testi-text">"CodeNote transformed my career. The full-stack curriculum and mentor support helped me land a job at a top tech company within 3 months of graduating."</p>
+      <div class="cn-testi-author">Aarav Sharma</div>
+      <div class="cn-testi-role">Software Engineer at Infosys</div>
+    </div>
+    <div class="cn-testi-card">
+      <p class="cn-testi-text">"The data science course was incredibly thorough. I went from zero coding knowledge to building ML models. The hands-on projects made all the difference."</p>
+      <div class="cn-testi-author">Priya Patel</div>
+      <div class="cn-testi-role">Data Analyst at TCS</div>
+    </div>
+    <div class="cn-testi-card">
+      <p class="cn-testi-text">"Best institute for cybersecurity training. The labs are realistic and instructors are actual penetration testers. Highly recommended!"</p>
+      <div class="cn-testi-author">Rohan Mehta</div>
+      <div class="cn-testi-role">Security Consultant at Wipro</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== COURSES ==================== -->
+<section id="courses" class="cn-section">
+  <div class="cn-section-header">
+    <h2 class="cn-section-title">Our courses</h2>
+    <p class="cn-section-sub">Industry-relevant programs for every skill level</p>
+  </div>
+  <div class="cn-courses-grid">
+    <div class="cn-course-card" onclick="enroll('Full-Stack Web Development')">
+      <span class="cn-course-tag" style="background: rgba(37,99,235,0.1); color: var(--chart-1);">Development</span>
+      <div class="cn-course-title">Full-Stack Web Development</div>
+      <p class="cn-course-desc">Master HTML, CSS, JavaScript, React, Node.js, and databases. Build 10+ real projects.</p>
+      <div class="cn-course-meta"><span>6 months &middot; 240 hrs</span><span class="cn-course-price">&#8377;45,000</span></div>
+    </div>
+    <div class="cn-course-card" onclick="enroll('Data Science & AI')">
+      <span class="cn-course-tag" style="background: rgba(124,58,237,0.1); color: var(--chart-4);">Data & AI</span>
+      <div class="cn-course-title">Data Science & AI</div>
+      <p class="cn-course-desc">Python, Pandas, Machine Learning, Deep Learning, NLP, and Generative AI with hands-on labs.</p>
+      <div class="cn-course-meta"><span>8 months &middot; 320 hrs</span><span class="cn-course-price">&#8377;65,000</span></div>
+    </div>
+    <div class="cn-course-card" onclick="enroll('Cybersecurity')">
+      <span class="cn-course-tag" style="background: rgba(220,38,38,0.1); color: var(--chart-2);">Security</span>
+      <div class="cn-course-title">Cybersecurity</div>
+      <p class="cn-course-desc">Network security, ethical hacking, penetration testing, and incident response with certified labs.</p>
+      <div class="cn-course-meta"><span>5 months &middot; 200 hrs</span><span class="cn-course-price">&#8377;55,000</span></div>
+    </div>
+    <div class="cn-course-card" onclick="enroll('Cloud Computing (AWS/Azure)')">
+      <span class="cn-course-tag" style="background: rgba(22,163,74,0.1); color: var(--chart-3);">Cloud</span>
+      <div class="cn-course-title">Cloud Computing</div>
+      <p class="cn-course-desc">AWS and Azure fundamentals, serverless architecture, DevOps, and cloud-native app development.</p>
+      <div class="cn-course-meta"><span>4 months &middot; 160 hrs</span><span class="cn-course-price">&#8377;40,000</span></div>
+    </div>
+    <div class="cn-course-card" onclick="enroll('Mobile App Development')">
+      <span class="cn-course-tag" style="background: rgba(37,99,235,0.1); color: var(--chart-1);">Development</span>
+      <div class="cn-course-title">Mobile App Development</div>
+      <p class="cn-course-desc">Flutter & React Native for cross-platform apps. iOS and Android deployment included.</p>
+      <div class="cn-course-meta"><span>5 months &middot; 200 hrs</span><span class="cn-course-price">&#8377;42,000</span></div>
+    </div>
+    <div class="cn-course-card" onclick="enroll('UI/UX Design')">
+      <span class="cn-course-tag" style="background: rgba(107,114,128,0.1); color: var(--chart-5);">Design</span>
+      <div class="cn-course-title">UI/UX Design</div>
+      <p class="cn-course-desc">Figma, user research, wireframing, prototyping, design systems, and portfolio building.</p>
+      <div class="cn-course-meta"><span>4 months &middot; 160 hrs</span><span class="cn-course-price">&#8377;35,000</span></div>
+    </div>
+    <div class="cn-course-card" onclick="enroll('Blockchain Development')">
+      <span class="cn-course-tag" style="background: rgba(124,58,237,0.1); color: var(--chart-4);">Emerging</span>
+      <div class="cn-course-title">Blockchain Development</div>
+      <p class="cn-course-desc">Solidity, Ethereum, smart contracts, DeFi, and Web3 dApp development from scratch.</p>
+      <div class="cn-course-meta"><span>5 months &middot; 200 hrs</span><span class="cn-course-price">&#8377;58,000</span></div>
+    </div>
+    <div class="cn-course-card" onclick="enroll('Java Programming')">
+      <span class="cn-course-tag" style="background: rgba(22,163,74,0.1); color: var(--chart-3);">Backend</span>
+      <div class="cn-course-title">Java Programming</div>
+      <p class="cn-course-desc">Core Java, Spring Boot, microservices, REST APIs, and enterprise application development.</p>
+      <div class="cn-course-meta"><span>6 months &middot; 240 hrs</span><span class="cn-course-price">&#8377;48,000</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SCHEDULE ==================== -->
+<section id="schedule" class="cn-section">
+  <div class="cn-section-header">
+    <h2 class="cn-section-title">Upcoming batches</h2>
+    <p class="cn-section-sub">Enroll in a batch that fits your schedule</p>
+  </div>
+  <div class="cn-schedule-wrap">
+    <table class="cn-schedule-table">
+      <thead>
+        <tr><th>Course</th><th>Batch</th><th>Start date</th><th>Timing</th><th>Seats</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Full-Stack Web Dev</td><td>FSWD-42</td><td>Aug 5, 2026</td><td>7:00 PM - 9:00 PM</td><td>12/30</td><td><span class="cn-badge open">Open</span></td></tr>
+        <tr><td>Data Science & AI</td><td>DSAI-18</td><td>Aug 12, 2026</td><td>6:00 PM - 9:00 PM</td><td>28/30</td><td><span class="cn-badge waitlist">Waitlist</span></td></tr>
+        <tr><td>Cybersecurity</td><td>CYBR-09</td><td>Aug 8, 2026</td><td>10:00 AM - 1:00 PM</td><td>5/25</td><td><span class="cn-badge open">Open</span></td></tr>
+        <tr><td>Cloud Computing</td><td>CLD-15</td><td>Aug 15, 2026</td><td>7:00 PM - 9:00 PM</td><td>20/25</td><td><span class="cn-badge open">Open</span></td></tr>
+        <tr><td>Mobile App Dev</td><td>MAD-11</td><td>Aug 20, 2026</td><td>2:00 PM - 5:00 PM</td><td>30/30</td><td><span class="cn-badge full">Full</span></td></tr>
+        <tr><td>UI/UX Design</td><td>UXD-07</td><td>Aug 10, 2026</td><td>11:00 AM - 1:00 PM</td><td>18/25</td><td><span class="cn-badge open">Open</span></td></tr>
+        <tr><td>Blockchain Dev</td><td>BCD-05</td><td>Aug 18, 2026</td><td>6:00 PM - 9:00 PM</td><td>15/20</td><td><span class="cn-badge open">Open</span></td></tr>
+        <tr><td>Java Programming</td><td>JVA-22</td><td>Aug 25, 2026</td><td>7:00 PM - 9:00 PM</td><td>22/30</td><td><span class="cn-badge open">Open</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== INSTRUCTORS ==================== -->
+<section id="instructors" class="cn-section">
+  <div class="cn-section-header">
+    <h2 class="cn-section-title">Our instructors</h2>
+    <p class="cn-section-sub">Learn from industry experts with real-world experience</p>
+  </div>
+  <div class="cn-instructors">
+    <div class="cn-instructor">
+      <div class="cn-avatar" style="background: linear-gradient(135deg, #ff6b35, #e91e8c);">VS</div>
+      <div class="cn-instructor-name">Vikram Singh</div>
+      <div class="cn-instructor-role">Full-Stack Lead</div>
+      <div class="cn-instructor-exp">12 years &middot; Ex-Amazon</div>
+    </div>
+    <div class="cn-instructor">
+      <div class="cn-avatar" style="background: linear-gradient(135deg, #e91e8c, #7c3aed);">NR</div>
+      <div class="cn-instructor-name">Neha Reddy</div>
+      <div class="cn-instructor-role">Data Science Head</div>
+      <div class="cn-instructor-exp">10 years &middot; Ex-Google</div>
+    </div>
+    <div class="cn-instructor">
+      <div class="cn-avatar" style="background: linear-gradient(135deg, #7c3aed, #4f46e5);">AK</div>
+      <div class="cn-instructor-name">Arun Kumar</div>
+      <div class="cn-instructor-role">Cybersecurity Expert</div>
+      <div class="cn-instructor-exp">15 years &middot; CEH, OSCP</div>
+    </div>
+    <div class="cn-instructor">
+      <div class="cn-avatar" style="background: linear-gradient(135deg, #4f46e5, #06b6d4);">SM</div>
+      <div class="cn-instructor-name">Sneha Menon</div>
+      <div class="cn-instructor-role">Cloud Architect</div>
+      <div class="cn-instructor-exp">9 years &middot; AWS Hero</div>
+    </div>
+    <div class="cn-instructor">
+      <div class="cn-avatar" style="background: linear-gradient(135deg, #06b6d4, #10b981);">RJ</div>
+      <div class="cn-instructor-name">Rahul Joshi</div>
+      <div class="cn-instructor-role">Mobile Lead</div>
+      <div class="cn-instructor-exp">8 years &middot; Ex-Flipkart</div>
+    </div>
+    <div class="cn-instructor">
+      <div class="cn-avatar" style="background: linear-gradient(135deg, #10b981, #f59e0b);">DI</div>
+      <div class="cn-instructor-name">Divya Iyer</div>
+      <div class="cn-instructor-role">UI/UX Director</div>
+      <div class="cn-instructor-exp">11 years &middot; Ex-Adobe</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section id="about" class="cn-section">
+  <div class="cn-section-header">
+    <h2 class="cn-section-title">About CodeNote</h2>
+    <p class="cn-section-sub">Building tech talent since 2018</p>
+  </div>
+  <div class="cn-about">
+    <p>CodeNote Institute was founded with a simple mission: bridge the gap between academic learning and industry requirements. We believe that anyone with dedication and the right guidance can build a successful career in technology.</p>
+    <p>Our curriculum is designed in collaboration with hiring managers from top tech companies. Every course includes hands-on projects, live coding sessions, and mentorship from professionals who have built products used by millions.</p>
+    <p>With state-of-the-art labs, 24/7 lab access, and a vibrant community of learners, CodeNote is more than an institute &mdash; it's a launchpad for your tech career.</p>
+    <p style="margin-top: 24px; font-weight: 600; font-size: 15px;">Our hiring partners:</p>
+    <div class="cn-partners">
+      <span class="cn-partner-chip">Google</span>
+      <span class="cn-partner-chip">Microsoft</span>
+      <span class="cn-partner-chip">Amazon</span>
+      <span class="cn-partner-chip">TCS</span>
+      <span class="cn-partner-chip">Infosys</span>
+      <span class="cn-partner-chip">Wipro</span>
+      <span class="cn-partner-chip">Accenture</span>
+      <span class="cn-partner-chip">Cognizant</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact" class="cn-section">
+  <div class="cn-section-header">
+    <h2 class="cn-section-title">Get in touch</h2>
+    <p class="cn-section-sub">Enquire about courses or schedule a campus visit</p>
+  </div>
+  <div class="cn-form-wrap">
+    <div id="formAlert" class="cn-alert success">Thank you! We will contact you within 24 hours.</div>
+    <div class="cn-form-group">
+      <label class="cn-form-label">Full name *</label>
+      <input class="cn-form-input" type="text" placeholder="Enter your full name" id="cName">
+    </div>
+    <div class="cn-form-group">
+      <label class="cn-form-label">Email address *</label>
+      <input class="cn-form-input" type="email" placeholder="you@example.com" id="cEmail">
+    </div>
+    <div class="cn-form-group">
+      <label class="cn-form-label">Phone number *</label>
+      <input class="cn-form-input" type="tel" placeholder="+91 98765 43210" id="cPhone">
+    </div>
+    <div class="cn-form-group">
+      <label class="cn-form-label">Course interested in *</label>
+      <select class="cn-form-select" id="cCourse">
+        <option value="">Select a course</option>
+        <option>Full-Stack Web Development</option>
+        <option>Data Science & AI</option>
+        <option>Cybersecurity</option>
+        <option>Cloud Computing</option>
+        <option>Mobile App Development</option>
+        <option>UI/UX Design</option>
+        <option>Blockchain Development</option>
+        <option>Java Programming</option>
+      </select>
+    </div>
+    <div class="cn-form-group">
+      <label class="cn-form-label">Preferred timing</label>
+      <select class="cn-form-select" id="cTiming">
+        <option value="">Select timing</option>
+        <option>Weekday mornings</option>
+        <option>Weekday evenings</option>
+        <option>Weekend mornings</option>
+        <option>Weekend afternoons</option>
+      </select>
+    </div>
+    <div class="cn-form-group">
+      <label class="cn-form-label">Message (optional)</label>
+      <textarea class="cn-form-textarea" placeholder="Tell us about your goals..." id="cMessage"></textarea>
+    </div>
+    <button class="cn-btn-primary" style="width: 100%;" onclick="submitForm()">Submit enquiry</button>
+    <div class="cn-contact-info">
+      <div>&#128205; 42 Tech Park, Sector 18, Gurugram, Haryana 122001</div>
+      <div>&#128222; +91 98765 43210</div>
+      <div>&#9993; admissions@codenote.edu.in</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="cn-footer">
+  &copy; 2026 CodeNote Institute. All rights reserved.
+</footer>
+
+<script>
+function showSection(id, btn) {
+  document.querySelectorAll('.cn-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.cn-nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function enroll(courseName) {
+  showSection('contact', document.querySelectorAll('.cn-nav-btn')[5]);
+  document.getElementById('cCourse').value = courseName;
+}
+
+function submitForm() {
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const course = document.getElementById('cCourse').value;
+
+  if (!name || !email || !phone || !course) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    alert('Please enter a valid email address.');
+    return;
+  }
+
+  document.getElementById('formAlert').style.display = 'block';
+  document.getElementById('cName').value = '';
+  document.getElementById('cEmail').value = '';
+  document.getElementById('cPhone').value = '';
+  document.getElementById('cCourse').value = '';
+  document.getElementById('cTiming').value = '';
+  document.getElementById('cMessage').value = '';
+
+  setTimeout(() => { document.getElementById('formAlert').style.display = 'none'; }, 5000);
+}
+async function submitForm() {
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const course = document.getElementById('cCourse').value;
+  const timing = document.getElementById('cTiming').value;
+  const message = document.getElementById('cMessage').value.trim();
+
+  // Checking if details are filled
+  if (!name || !email || !phone || !course) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+
+  // Web3Forms ka data package
+  const formData = {
+    access_key: "85c44587-313a-449e-995b-7554591f51a4", // <-- Yahan apni Email wali key paste karein
+    subject: "New Student Enquiry from CodeNote!", // Email ka title
+    Name: name,
+    Email: email,
+    Phone: phone,
+    Course: course,
+    Timing: timing,
+    Message: message
+  };
+
+  try {
+    // Button ko "Sending..." dikhane ke liye
+    const btn = document.querySelector('.cn-btn-primary[onclick="submitForm()"]');
+    const originalText = btn.innerText;
+    btn.innerText = "Sending...";
+
+    // Data Web3Forms ko bhejna
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(formData)
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      // Success Message Dikhayein
+      document.getElementById('formAlert').style.display = 'block';
+      document.getElementById('formAlert').innerText = "Thank you! We will contact you within 24 hours.";
+      document.getElementById('formAlert').className = "cn-alert success";
+      
+      // Form ko khali (clear) karein
+      document.getElementById('cName').value = '';
+      document.getElementById('cEmail').value = '';
+      document.getElementById('cPhone').value = '';
+      document.getElementById('cCourse').value = '';
+      document.getElementById('cTiming').value = '';
+      document.getElementById('cMessage').value = '';
+
+      // 5 second baad success message hata dein
+      setTimeout(() => { document.getElementById('formAlert').style.display = 'none'; }, 5000);
+    } else {
+      alert("Something went wrong. Please try again.");
+    }
+    
+    // Button text wapas normal karein
+    btn.innerText = originalText;
+
+  } catch (error) {
+    console.error("Error:", error);
+    alert("Internet connection error. Please check your network.");
+  }
+}
+
+</script>
+
+</body>
+</html>
